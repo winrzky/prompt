@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografis Belajar Prompting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .icon {
+            /* Placeholder for icons, in a real app you would use a library like Lucide */
+            display: inline-block;
+            width: 1.25rem;
+            height: 1.25rem;
+            background-color: currentColor;
+            -webkit-mask-size: 100% 100%;
+            mask-size: 100% 100%;
+        }
+        .icon-sparkles {
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.64 12.35l-3.35 1.77-1.12 3.61c-1.35 4.34 1.72 8.1 5.4 6.75l1.77-3.35 3.61-1.12c4.34-1.35 8.1-1.72 6.75-5.4l-3.35-1.77-1.12-3.61c-1.35-4.34-1.72-8.1-6.75-6.75l-1.77 3.35-3.61 1.12z'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.64 12.35l-3.35 1.77-1.12 3.61c-1.35 4.34 1.72 8.1 5.4 6.75l1.77-3.35 3.61-1.12c4.34-1.35 8.1-1.72 6.75-5.4l-3.35-1.77-1.12-3.61c-1.35-4.34-1.72-8.1-6.75-6.75l-1.77 3.35-3.61 1.12z'/%3E%3C/svg%3E");
+        }
+        .icon-target {
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3C/svg%3E");
+        }
+        .icon-workflow {
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1'/%3E%3Cpath d='M7 14v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M17 14v4a2 2 0 0 1-2 2h-4'/%3E%3Cpath d='M7 17h4'/%3E%3Cpath d='M14 17h4'/%3E%3Cpath d='M14 7h4'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1'/%3E%3Cpath d='M7 14v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M17 14v4a2 2 0 0 1-2 2h-4'/%3E%3Cpath d='M7 17h4'/%3E%3Cpath d='M14 17h4'/%3E%3Cpath d='M14 7h4'/%3E%3C/svg%3E");
+        }
+        .icon-layers {
+             -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2l-8 4 8 4 8-4-8-4z'/%3E%3Cpath d='M4 12l8 4 8-4'/%3E%3Cpath d='M4 18l8 4 8-4'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2l-8 4 8 4 8-4-8-4z'/%3E%3Cpath d='M4 12l8 4 8-4'/%3E%3Cpath d='M4 18l8 4 8-4'/%3E%3C/svg%3E");
+        }
+        .icon-book-open {
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E");
+        }
+        .icon-image {
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2' ry='2'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='m21 15-3.5-3.5a2.25 2.25 0 0 0-2.3 0L10 17'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2' ry='2'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='m21 15-3.5-3.5a2.25 2.25 0 0 0-2.3 0L10 17'/%3E%3C/svg%3E");
+        }
+        .icon-type {
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 7 4 4 20 4 20 7'/%3E%3Cline x1='12' y1='4' x2='12' y2='20'/%3E%3Cline x1='6' y1='20' x2='18' y2='20'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 7 4 4 20 4 20 7'/%3E%3Cline x1='12' y1='4' x2='12' y2='20'/%3E%3Cline x1='6' y1='20' x2='18' y2='20'/%3E%3C/svg%3E");
+        }
+        .icon-film {
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='20' x='2' y='2' rx='2.18' ry='2.18'/%3E%3Cline x1='7' y1='2' x2='7' y2='22'/%3E%3Cline x1='17' y1='2' x2='17' y2='22'/%3E%3Cline x1='2' y1='12' x2='22' y2='12'/%3E%3Cline x1='2' y1='7' x2='7' y2='7'/%3E%3Cline x1='2' y1='17' x2='7' y2='17'/%3E%3Cline x1='17' y1='17' x2='22' y2='17'/%3E%3Cline x1='17' y1='7' x2='22' y2='7'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='20' x='2' y='2' rx='2.18' ry='2.18'/%3E%3Cline x1='7' y1='2' x2='7' y2='22'/%3E%3Cline x1='17' y1='2' x2='17' y2='22'/%3E%3Cline x1='2' y1='12' x2='22' y2='12'/%3E%3Cline x1='2' y1='7' x2='7' y2='7'/%3E%3Cline x1='2' y1='17' x2='7' y2='17'/%3E%3Cline x1='17' y1='17' x2='22' y2='17'/%3E%3Cline x1='17' y1='7' x2='22' y2='7'/%3E%3C/svg%3E");
+        }
+        .icon-alert-triangle {
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18.28-9.45-16.14a2 2 0 0 0-3.56 0l-9.45 16.14a2 2 0 0 0 1.78 3.22h18.91a2 2 0 0 0 1.77-3.22z'/%3E%3Cline x1='12' y1='9' x2='12' y2='13'/%3E%3Cline x1='12' y1='17' x2='12.01' y2='17'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18.28-9.45-16.14a2 2 0 0 0-3.56 0l-9.45 16.14a2 2 0 0 0 1.78 3.22h18.91a2 2 0 0 0 1.77-3.22z'/%3E%3Cline x1='12' y1='9' x2='12' y2='13'/%3E%3Cline x1='12' y1='17' x2='12.01' y2='17'/%3E%3C/svg%3E");
+        }
+        .icon-play {
+             -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='5 3 19 12 5 21 5 3'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='5 3 19 12 5 21 5 3'/%3E%3C/svg%3E");
+        }
+        .icon-check {
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+        }
+        .icon-copy {
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='13' height='13' rx='2' ry='2'/%3E%3Cpath d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='13' height='13' rx='2' ry='2'/%3E%3Cpath d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/%3E%3C/svg%3E");
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .tab-content {
+            display: none;
+        }
+        .counter-increment {
+            counter-reset: step-counter;
+        }
+        .counter-increment > div::before {
+            content: counter(step-counter);
+            counter-increment: step-counter;
+            position: absolute;
+            top: -12px;
+            left: -12px;
+            width: 32px;
+            height: 32px;
+            border-radius: 9999px;
+            background-color: rgb(37 99 235);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-white to-slate-50 text-slate-800">
+
+    <div class="min-h-screen w-full">
+        <!-- Hero Section -->
+        <div class="mx-auto w-full max-w-6xl px-4 md:px-6 pt-10 md:pt-14 pb-6">
+            <div class="flex flex-col gap-4">
+                <div class="flex items-center gap-3">
+                    <span class="icon icon-sparkles w-6 h-6 text-blue-600"></span>
+                    <p class="text-sm font-medium tracking-wide text-blue-700 uppercase">
+                        Infografis Belajar Prompting
+                    </p>
+                </div>
+                <h1 class="text-2xl md:text-4xl font-semibold leading-tight tracking-tight">
+                    Dari Pemula ke Mahir: Struktur, Flow, dan Template Prompt yang Terbukti
+                </h1>
+                <p class="text-slate-600 max-w-3xl">
+                    Gunakan panduan visual ini untuk menyusun prompt yang jelas dan efektif, baik untuk gambar, teks, maupun video. Ikuti alurnya, isi templatenya, dan salin prompt siap pakai.
+                </p>
+            </div>
+        </div>
+
+        <div class="grid gap-6 md:gap-8 pb-24 px-4 md:px-6">
+            <!-- 1. Kenapa Prompt Penting -->
+            <section class="mx-auto w-full max-w-6xl">
+                <div class="rounded-2xl shadow-lg border border-slate-200 bg-white">
+                    <div class="flex flex-row items-center gap-3 p-6">
+                        <div class="p-2 rounded-xl bg-blue-50 border border-blue-100">
+                            <span class="icon icon-target w-5 h-5 text-blue-600"></span>
+                        </div>
+                        <h2 class="text-xl md:text-2xl tracking-tight">
+                            Kenapa Prompt Penting
+                        </h2>
+                    </div>
+                    <div class="pt-0 p-6">
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="rounded-2xl border border-slate-200 p-4">
+                                <h3 class="text-base font-semibold mb-2">Prompt Asal-Asalan</h3>
+                                <p class="text-sm text-slate-600">
+                                    Hasil acak, tidak konsisten, dan sering tidak sesuai harapan.
+                                    Contoh: <span class="font-mono">"kucing lucu"</span>
+                                </p>
+                            </div>
+                            <div class="rounded-2xl border border-slate-200 p-4">
+                                <h3 class="text-base font-semibold mb-2">Prompt Terstruktur</h3>
+                                <p class="text-sm text-slate-600">
+                                    Lebih presisi, bisa direplikasi, dan mudah dioptimasi.
+                                    Contoh: <span class="font-mono">"kucing Persia putih…"</span>
+                                </p>
+                            </div>
+                            <div class="rounded-2xl border border-slate-200 p-4">
+                                <h3 class="text-base font-semibold mb-2">Kunci: SARIF</h3>
+                                <p class="text-sm text-slate-600">
+                                    <b>S</b>ubject • <b>A</b>ction • <b>R</b>eference/Style • <b>I</b>ntent •
+                                    <b>F</b>ormatting/Detail
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Flow Belajar Prompting -->
+            <section class="mx-auto w-full max-w-6xl">
+                <div class="rounded-2xl shadow-lg border border-slate-200 bg-white">
+                    <div class="flex flex-row items-center gap-3 p-6">
+                        <div class="p-2 rounded-xl bg-blue-50 border border-blue-100">
+                            <span class="icon icon-workflow w-5 h-5 text-blue-600"></span>
+                        </div>
+                        <h2 class="text-xl md:text-2xl tracking-tight">
+                            Flow Belajar Prompting (End-to-End)
+                        </h2>
+                    </div>
+                    <div class="pt-0 p-6">
+                        <ol class="grid md:grid-cols-5 gap-3 list-none counter-increment">
+                            <div class="relative rounded-2xl border border-slate-200 bg-white p-4">
+                                <h3 class="font-semibold mb-1">Pengenalan</h3>
+                                <p class="text-sm text-slate-600">Apa itu prompt & dampaknya</p>
+                            </div>
+                            <div class="relative rounded-2xl border border-slate-200 bg-white p-4">
+                                <h3 class="font-semibold mb-1">Dasar</h3>
+                                <p class="text-sm text-slate-600">Subjek + Aksi</p>
+                            </div>
+                            <div class="relative rounded-2xl border border-slate-200 bg-white p-4">
+                                <h3 class="font-semibold mb-1">Framework</h3>
+                                <p class="text-sm text-slate-600">SARIF lengkap</p>
+                            </div>
+                            <div class="relative rounded-2xl border border-slate-200 bg-white p-4">
+                                <h3 class="font-semibold mb-1">Eksperimen</h3>
+                                <p class="text-sm text-slate-600">Before/After & iterasi</p>
+                            </div>
+                            <div class="relative rounded-2xl border border-slate-200 bg-white p-4">
+                                <h3 class="font-semibold mb-1">Kuasai</h3>
+                                <p class="text-sm text-slate-600">Template & studi kasus</p>
+                            </div>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Framework SARIF -->
+            <section class="mx-auto w-full max-w-6xl">
+                <div class="rounded-2xl shadow-lg border border-slate-200 bg-white">
+                    <div class="flex flex-row items-center gap-3 p-6">
+                        <div class="p-2 rounded-xl bg-blue-50 border border-blue-100">
+                            <span class="icon icon-layers w-5 h-5 text-blue-600"></span>
+                        </div>
+                        <h2 class="text-xl md:text-2xl tracking-tight">
+                            Framework SARIF – Urutan Kata di Dalam Prompt
+                        </h2>
+                    </div>
+                    <div class="pt-0 p-6">
+                        <div class="grid md:grid-cols-5 gap-4 text-sm">
+                            <div class="rounded-2xl p-4 bg-blue-50 border border-blue-100">
+                                <p class="font-semibold">S — Subject</p>
+                                <p class="text-slate-700">Siapa/apa fokus utama</p>
+                                <p class="mt-2 text-slate-600">Contoh: "Seekor kucing Persia putih"</p>
+                            </div>
+                            <div class="rounded-2xl p-4 bg-indigo-50 border border-indigo-100">
+                                <p class="font-semibold">A — Action</p>
+                                <p class="text-slate-700">Aksi/kondisi yang terjadi</p>
+                                <p class="mt-2 text-slate-600">Contoh: "duduk di sofa merah"</p>
+                            </div>
+                            <div class="rounded-2xl p-4 bg-violet-50 border border-violet-100">
+                                <p class="font-semibold">R — Reference/Style</p>
+                                <p class="text-slate-700">Gaya/nuansa/rujukan</p>
+                                <p class="mt-2 text-slate-600">Contoh: "fotografi studio"</p>
+                            </div>
+                            <div class="rounded-2xl p-4 bg-fuchsia-50 border border-fuchsia-100">
+                                <p class="font-semibold">I — Intent</p>
+                                <p class="text-slate-700">Tujuan penggunaan</p>
+                                <p class="mt-2 text-slate-600">Contoh: "untuk katalog"</p>
+                            </div>
+                            <div class="rounded-2xl p-4 bg-pink-50 border border-pink-100">
+                                <p class="font-semibold">F — Formatting/Detail</p>
+                                <p class="text-slate-700">Detail teknis/atribut</p>
+                                <p class="mt-2 text-slate-600">Contoh: "pencahayaan lembut, 8K, bokeh"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Flowchart dalam Tabel -->
+            <section class="mx-auto w-full max-w-6xl">
+                <div class="rounded-2xl shadow-lg border border-slate-200 bg-white">
+                    <div class="flex flex-row items-center gap-3 p-6">
+                        <div class="p-2 rounded-xl bg-blue-50 border border-blue-100">
+                            <span class="icon icon-book-open w-5 h-5 text-blue-600"></span>
+                        </div>
+                        <h2 class="text-xl md:text-2xl tracking-tight">
+                            Flowchart Urutan Kata (Tabel Step-by-Step)
+                        </h2>
+                    </div>
+                    <div class="pt-0 p-6">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="text-left bg-slate-100">
+                                        <th class="p-3 rounded-l-xl">Langkah</th>
+                                        <th class="p-3">Apa yang Ditentukan</th>
+                                        <th class="p-3">Contoh</th>
+                                        <th class="p-3 rounded-r-xl">Keterangan</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="[&>tr:nth-child(even)]:bg-slate-50">
+                                    <tr>
+                                        <td class="p-3 font-medium">1</td>
+                                        <td class="p-3">Subjek</td>
+                                        <td class="p-3">Seekor kucing, Gunung, Seorang wanita</td>
+                                        <td class="p-3">Fokus utama</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-medium">2</td>
+                                        <td class="p-3">Aksi / Kondisi</td>
+                                        <td class="p-3">Duduk di sofa, Terbit matahari, Membaca buku</td>
+                                        <td class="p-3">Apa yang terjadi/dilakukan</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-medium">3</td>
+                                        <td class="p-3">Gaya / Referensi</td>
+                                        <td class="p-3">Fotografi studio, Kartun Disney, Sinematik</td>
+                                        <td class="p-3">Nuansa & style</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-medium">4</td>
+                                        <td class="p-3">Tujuan</td>
+                                        <td class="p-3">Untuk poster, cerita remaja, video promosi</td>
+                                        <td class="p-3">Arah hasil</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-medium">5</td>
+                                        <td class="p-3">Detail / Teknis</td>
+                                        <td class="p-3">Pencahayaan dramatis, 8K, warna hangat</td>
+                                        <td class="p-3">Presisi & kualitas</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-medium">6</td>
+                                        <td class="p-3">Prompt Lengkap</td>
+                                        <td class="p-3">Gabungkan 1–5 jadi 1 kalimat</td>
+                                        <td class="p-3">Siap dipakai</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 5. Contoh Prompt -->
+            <section class="mx-auto w-full max-w-6xl">
+                <div class="rounded-2xl shadow-lg border border-slate-200 bg-white">
+                    <div class="flex flex-row items-center gap-3 p-6">
+                        <div class="p-2 rounded-xl bg-blue-50 border border-blue-100">
+                            <span class="icon icon-sparkles w-5 h-5 text-blue-600"></span>
+                        </div>
+                        <h2 class="text-xl md:text-2xl tracking-tight">
+                            Contoh Prompt: Gambar • Teks • Video
+                        </h2>
+                    </div>
+                    <div class="pt-0 p-6">
+                        <!-- Tabs -->
+                        <div x-data="{ activeTab: 'image' }">
+                            <div class="grid grid-cols-3 w-full bg-slate-100 rounded-xl p-1 mb-4">
+                                <button @click="activeTab = 'image'" :class="{'bg-white shadow-sm': activeTab === 'image'}" class="flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-medium text-sm transition-colors duration-200">
+                                    <span class="icon icon-image w-4 h-4 mr-2"></span> Gambar
+                                </button>
+                                <button @click="activeTab = 'text'" :class="{'bg-white shadow-sm': activeTab === 'text'}" class="flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-medium text-sm transition-colors duration-200">
+                                    <span class="icon icon-type w-4 h-4 mr-2"></span> Teks
+                                </button>
+                                <button @click="activeTab = 'video'" :class="{'bg-white shadow-sm': activeTab === 'video'}" class="flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-medium text-sm transition-colors duration-200">
+                                    <span class="icon icon-film w-4 h-4 mr-2"></span> Video
+                                </button>
+                            </div>
+                            
+                            <!-- Tab Content -->
+                            <div x-show="activeTab === 'image'" class="tab-content active">
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div class="rounded-2xl border border-slate-200 p-4">
+                                        <h3 class="text-base font-semibold mb-2">Prompt Pendek</h3>
+                                        <pre class="whitespace-pre-wrap text-sm md:text-base bg-slate-50 border border-slate-200 rounded-xl p-4 font-mono leading-relaxed">kucing lucu</pre>
+                                        <p class="text-sm text-slate-600 mt-2">Hasil acak, kurang terarah.</p>
+                                    </div>
+                                    <div class="rounded-2xl border border-slate-200 p-4">
+                                        <h3 class="text-base font-semibold mb-2">Prompt Panjang (Detail)</h3>
+                                        <pre class="whitespace-pre-wrap text-sm md:text-base bg-slate-50 border border-slate-200 rounded-xl p-4 font-mono leading-relaxed">Seekor kucing Persia putih berbulu halus duduk di atas sofa merah elegan, gaya fotografi studio profesional, pencahayaan lembut, latar belakang bokeh, resolusi tinggi 8K.</pre>
+                                        <p class="text-sm text-slate-600 mt-2">Lebih spesifik dan konsisten.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div x-show="activeTab === 'text'" class="tab-content">
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div class="rounded-2xl border border-slate-200 p-4">
+                                        <h3 class="text-base font-semibold mb-2">Prompt Pendek</h3>
+                                        <pre class="whitespace-pre-wrap text-sm md:text-base bg-slate-50 border border-slate-200 rounded-xl p-4 font-mono leading-relaxed">Tuliskan cerita tentang superhero.</pre>
+                                        <p class="text-sm text-slate-600 mt-2">Hasil generik.</p>
+                                    </div>
+                                    <div class="rounded-2xl border border-slate-200 p-4">
+                                        <h3 class="text-base font-semibold mb-2">Prompt Panjang (Detail)</h3>
+                                        <pre class="whitespace-pre-wrap text-sm md:text-base bg-slate-50 border border-slate-200 rounded-xl p-4 font-mono leading-relaxed">Tuliskan cerita pendek tentang seorang superhero remaja bernama Liora yang bisa mengendalikan cahaya, dengan gaya narasi dramatis dan bahasa sederhana. Cerita sepanjang 3 paragraf, berakhir menggantung, ditujukan untuk pembaca remaja.</pre>
+                                        <p class="text-sm text-slate-600 mt-2">Terarah sesuai target.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div x-show="activeTab === 'video'" class="tab-content">
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div class="rounded-2xl border border-slate-200 p-4">
+                                        <h3 class="text-base font-semibold mb-2">Prompt Pendek</h3>
+                                        <pre class="whitespace-pre-wrap text-sm md:text-base bg-slate-50 border border-slate-200 rounded-xl p-4 font-mono leading-relaxed">pemandangan gunung</pre>
+                                        <p class="text-sm text-slate-600 mt-2">Kurang spesifik.</p>
+                                    </div>
+                                    <div class="rounded-2xl border border-slate-200 p-4">
+                                        <h3 class="text-base font-semibold mb-2">Prompt Panjang (Detail)</h3>
+                                        <pre class="whitespace-pre-wrap text-sm md:text-base bg-slate-50 border border-slate-200 rounded-xl p-4 font-mono leading-relaxed">Video sinematik 10 detik menampilkan pegunungan di pagi hari; kamera bergerak perlahan dari lembah ke puncak; kabut tipis; cahaya matahari terbit bernuansa keemasan; gaya realistik 4K; suasana tenang dan damai.</pre>
+                                        <p class="text-sm text-slate-600 mt-2">Sinematik & sesuai visi.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. Template Builder -->
+            <section class="mx-auto w-full max-w-6xl">
+                <div class="rounded-2xl shadow-lg border border-slate-200 bg-white">
+                    <div class="flex flex-row items-center gap-3 p-6">
+                        <div class="p-2 rounded-xl bg-blue-50 border border-blue-100">
+                            <span class="icon icon-sparkles w-5 h-5 text-blue-600"></span>
+                        </div>
+                        <h2 class="text-xl md:text-2xl tracking-tight">
+                            Template Prompt Builder (SARIF)
+                        </h2>
+                    </div>
+                    <div class="pt-0 p-6">
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="md:col-span-2">
+                                <p class="text-xs text-slate-500 mb-2">Isi kolom di bawah untuk membentuk prompt…</p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="text-xs text-slate-500">Subjek</label>
+                                        <input type="text" placeholder="contoh: Seekor kucing Persia putih" class="w-full rounded-xl border border-slate-200 p-2 text-sm" id="subject-input" />
+                                    </div>
+                                    <div>
+                                        <label class="text-xs text-slate-500">Aksi/Kondisi</label>
+                                        <input type="text" placeholder="contoh: duduk di sofa merah" class="w-full rounded-xl border border-slate-200 p-2 text-sm" id="action-input" />
+                                    </div>
+                                    <div>
+                                        <label class="text-xs text-slate-500">Gaya/Referensi</label>
+                                        <input type="text" placeholder="contoh: fotografi studio, anime, sinematik" class="w-full rounded-xl border border-slate-200 p-2 text-sm" id="style-input" />
+                                    </div>
+                                    <div>
+                                        <label class="text-xs text-slate-500">Tujuan</label>
+                                        <input type="text" placeholder="contoh: untuk katalog, poster, cerita remaja" class="w-full rounded-xl border border-slate-200 p-2 text-sm" id="intent-input" />
+                                    </div>
+                                    <div class="md:col-span-2">
+                                        <label class="text-xs text-slate-500">Detail Teknis</label>
+                                        <textarea placeholder="contoh: pencahayaan lembut, 8K, warna hangat, latar belakang bokeh" class="w-full rounded-xl border border-slate-200 p-2 text-sm min-h-[88px]" id="details-input"></textarea>
+                                    </div>
+                                </div>
+                                <hr class="my-4 border-t border-slate-200" />
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <p class="text-xs text-slate-500">Mode keluaran:</p>
+                                    <div class="flex gap-2">
+                                        <button id="image-mode" class="rounded-full px-4 py-2 text-sm font-medium bg-blue-600 text-white transition-colors duration-200">
+                                            <span class="icon icon-image w-4 h-4 mr-2"></span> Gambar
+                                        </button>
+                                        <button id="text-mode" class="rounded-full px-4 py-2 text-sm font-medium bg-slate-200 text-slate-800 transition-colors duration-200">
+                                            <span class="icon icon-type w-4 h-4 mr-2"></span> Teks
+                                        </button>
+                                        <button id="video-mode" class="rounded-full px-4 py-2 text-sm font-medium bg-slate-200 text-slate-800 transition-colors duration-200">
+                                            <span class="icon icon-film w-4 h-4 mr-2"></span> Video
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium mb-2">Prompt Hasil</p>
+                                <div class="relative">
+                                    <pre id="result-prompt" class="whitespace-pre-wrap text-sm md:text-base bg-slate-50 border border-slate-200 rounded-xl p-4 font-mono leading-relaxed">
+                                        Isi kolom di bawah untuk membentuk prompt…
+                                    </pre>
+                                    <button id="copy-button" class="absolute top-2 right-2 flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-200 text-slate-800 text-xs font-medium transition-colors duration-200">
+                                        <span class="icon icon-copy w-4 h-4"></span>
+                                        Salin
+                                    </button>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-2">
+                                    Tip: tambahkan batasan seperti panjang (kata/durasi), sudut kamera,
+                                    palet warna, persona audiens, atau format keluaran.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. Kesalahan Umum & Tips -->
+            <section class="mx-auto w-full max-w-6xl">
+                <div class="rounded-2xl shadow-lg border border-slate-200 bg-white">
+                    <div class="flex flex-row items-center gap-3 p-6">
+                        <div class="p-2 rounded-xl bg-blue-50 border border-blue-100">
+                            <span class="icon icon-alert-triangle w-5 h-5 text-blue-600"></span>
+                        </div>
+                        <h2 class="text-xl md:text-2xl tracking-tight">
+                            Kesalahan Umum & Cara Menghindarinya
+                        </h2>
+                    </div>
+                    <div class="pt-0 p-6">
+                        <div class="grid md:grid-cols-2 gap-4 text-sm">
+                            <div class="rounded-2xl border border-slate-200 p-4">
+                                <h3 class="text-base font-semibold mb-2">Kesalahan Umum</h3>
+                                <ul class="list-disc pl-5 space-y-2 text-slate-700">
+                                    <li>Prompt terlalu singkat dan ambigu.</li>
+                                    <li>Terlalu panjang tanpa struktur.</li>
+                                    <li>Tidak menyebut tujuan (intent) yang jelas.</li>
+                                    <li>Tidak menambahkan detail teknis saat dibutuhkan.</li>
+                                </ul>
+                            </div>
+                            <div class="rounded-2xl border border-slate-200 p-4">
+                                <h3 class="text-base font-semibold mb-2">Tips & Trik</h3>
+                                <ul class="list-disc pl-5 space-y-2 text-slate-700">
+                                    <li>Gunakan kata sifat yang spesifik ("dramatis", "minimalis", "hangat").</li>
+                                    <li>Tambahkan referensi gaya (studio foto, anime, dokumenter).</li>
+                                    <li>Gunakan persona/role bila perlu ("Act as a travel guide…").</li>
+                                    <li>Iterasi: coba 2–3 varian prompt dan bandingkan.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. Formula cepat -->
+            <section class="mx-auto w-full max-w-6xl">
+                <div class="rounded-2xl shadow-lg border border-slate-200 bg-white">
+                    <div class="flex flex-row items-center gap-3 p-6">
+                        <div class="p-2 rounded-xl bg-blue-50 border border-blue-100">
+                            <span class="icon icon-play w-5 h-5 text-blue-600"></span>
+                        </div>
+                        <h2 class="text-xl md:text-2xl tracking-tight">
+                            Formula Cepat (Siap Pakai)
+                        </h2>
+                    </div>
+                    <div class="pt-0 p-6">
+                        <div class="grid gap-4">
+                            <div class="relative">
+                                <pre class="whitespace-pre-wrap text-sm md:text-base bg-slate-50 border border-slate-200 rounded-xl p-4 font-mono leading-relaxed">Buat [subjek] yang sedang [aksi], dengan gaya [referensi], untuk [tujuan], detail: [tambahan teknis].</pre>
+                                <button class="absolute top-2 right-2 flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-200 text-slate-800 text-xs font-medium" onclick="copyText(this)">
+                                    <span class="icon icon-copy w-4 h-4"></span> Salin
+                                </button>
+                            </div>
+                            <p class="text-sm text-slate-600">
+                                Ganti teks dalam tanda kurung sesuai kebutuhan Anda. Contoh:
+                            </p>
+                            <div class="relative">
+                                <pre class="whitespace-pre-wrap text-sm md:text-base bg-slate-50 border border-slate-200 rounded-xl p-4 font-mono leading-relaxed">Buat gambar seorang barista pria sedang menuang latte art, dengan gaya fotografi editorial majalah, untuk poster promosi kafe, detail: pencahayaan dramatis, depth of field dangkal, resolusi tinggi.</pre>
+                                <button class="absolute top-2 right-2 flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-200 text-slate-800 text-xs font-medium" onclick="copyText(this)">
+                                    <span class="icon icon-copy w-4 h-4"></span> Salin
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <script>
+        // JavaScript for interactivity
+        const subjectInput = document.getElementById('subject-input');
+        const actionInput = document.getElementById('action-input');
+        const styleInput = document.getElementById('style-input');
+        const intentInput = document.getElementById('intent-input');
+        const detailsInput = document.getElementById('details-input');
+        const resultPrompt = document.getElementById('result-prompt');
+        const copyButton = document.getElementById('copy-button');
+        const imageModeBtn = document.getElementById('image-mode');
+        const textModeBtn = document.getElementById('text-mode');
+        const videoModeBtn = document.getElementById('video-mode');
+
+        let currentMode = 'image';
+
+        function updatePrompt() {
+            const subject = subjectInput.value.trim();
+            const action = actionInput.value.trim();
+            const style = styleInput.value.trim();
+            const intent = intentInput.value.trim();
+            const details = detailsInput.value.trim();
+
+            const parts = [];
+            if (subject) parts.push(subject);
+            if (action) parts.push(`yang ${action}`);
+            if (style) parts.push(`dengan gaya ${style}`);
+            if (intent) parts.push(`untuk ${intent}`);
+            if (details) parts.push(`detail: ${details}`);
+            
+            const base = parts.join(", ");
+            let finalPrompt = "";
+            
+            if (base) {
+                if (currentMode === 'text') {
+                    finalPrompt = `Tuliskan ${base}.`;
+                } else if (currentMode === 'video') {
+                    finalPrompt = `Buat video ${base}.`;
+                } else {
+                    finalPrompt = `Buat gambar ${base}.`;
+                }
+            } else {
+                finalPrompt = "Isi kolom di bawah untuk membentuk prompt…";
+            }
+            
+            resultPrompt.textContent = finalPrompt;
+        }
+
+        subjectInput.addEventListener('input', updatePrompt);
+        actionInput.addEventListener('input', updatePrompt);
+        styleInput.addEventListener('input', updatePrompt);
+        intentInput.addEventListener('input', updatePrompt);
+        detailsInput.addEventListener('input', updatePrompt);
+
+        imageModeBtn.addEventListener('click', () => {
+            currentMode = 'image';
+            imageModeBtn.classList.replace('bg-slate-200', 'bg-blue-600');
+            imageModeBtn.classList.replace('text-slate-800', 'text-white');
+            textModeBtn.classList.replace('bg-blue-600', 'bg-slate-200');
+            textModeBtn.classList.replace('text-white', 'text-slate-800');
+            videoModeBtn.classList.replace('bg-blue-600', 'bg-slate-200');
+            videoModeBtn.classList.replace('text-white', 'text-slate-800');
+            updatePrompt();
+        });
+        textModeBtn.addEventListener('click', () => {
+            currentMode = 'text';
+            textModeBtn.classList.replace('bg-slate-200', 'bg-blue-600');
+            textModeBtn.classList.replace('text-slate-800', 'text-white');
+            imageModeBtn.classList.replace('bg-blue-600', 'bg-slate-200');
+            imageModeBtn.classList.replace('text-white', 'text-slate-800');
+            videoModeBtn.classList.replace('bg-blue-600', 'bg-slate-200');
+            videoModeBtn.classList.replace('text-white', 'text-slate-800');
+            updatePrompt();
+        });
+        videoModeBtn.addEventListener('click', () => {
+            currentMode = 'video';
+            videoModeBtn.classList.replace('bg-slate-200', 'bg-blue-600');
+            videoModeBtn.classList.replace('text-slate-800', 'text-white');
+            imageModeBtn.classList.replace('bg-blue-600', 'bg-slate-200');
+            imageModeBtn.classList.replace('text-white', 'text-slate-800');
+            textModeBtn.classList.replace('bg-blue-600', 'bg-slate-200');
+            textModeBtn.classList.replace('text-white', 'text-slate-800');
+            updatePrompt();
+        });
+
+        // Function to handle copying text
+        function copyText(button) {
+            const preElement = button.previousElementSibling;
+            const textToCopy = preElement.textContent;
+            
+            // Use execCommand for better cross-browser support in some environments
+            const textarea = document.createElement('textarea');
+            textarea.value = textToCopy;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            const originalText = button.innerHTML;
+            button.innerHTML = '<span class="icon icon-check w-4 h-4"></span> Tersalin';
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+            }, 1200);
+        }
+
+        // Initialize Alpine.js for tab functionality
+        document.addEventListener('alpine:init', () => {});
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.1/dist/cdn.min.js"></script>
+</body>
+</html>
